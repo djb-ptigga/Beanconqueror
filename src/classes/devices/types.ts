@@ -52,6 +52,7 @@ export enum TemperatureType {
   INKBIRD_IHT2PB = 'INKBIRD_IHT2PB',
   INKBIRD_IBBQ = 'INKBIRD_IBBQ',
   INKBIRD_TNT11B = 'INKBIRD_TNT11B',
+  ETI_BLUETHERM_ONE = 'ETI_BLUETHERM_ONE',
 }
 
 export enum RefractometerType {

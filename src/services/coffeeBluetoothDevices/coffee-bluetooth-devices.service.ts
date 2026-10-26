@@ -12,6 +12,7 @@ import { BookooPressure } from 'src/classes/devices/bookooPressure';
 import { Logger } from 'src/classes/devices/common/logger';
 import { DifluidMicrobalance } from 'src/classes/devices/difluidMicrobalance';
 import { DiFluidR2Refractometer } from 'src/classes/devices/difluidR2Refractometer';
+import { ETIBlueThermOneTemperature } from 'src/classes/devices/etiBlueThermOneTemperature';
 import { ETITemperature } from 'src/classes/devices/etiTemperature';
 import { MeaterThermometer } from 'src/classes/devices/meaterThermometer';
 import { PressureDevice } from 'src/classes/devices/pressureBluetoothDevice';
@@ -536,7 +537,8 @@ export class CoffeeBluetoothDevicesService {
             InkbirdInt11PBThermometer.test(scanDevice) ||
             InkbirdIht2pbThermometer.test(scanDevice) ||
             InkbirdIbbqThermometer.test(scanDevice) ||
-            InkbirdTnt11BThermometer.test(scanDevice)
+            InkbirdTnt11BThermometer.test(scanDevice) ||
+            ETIBlueThermOneTemperature.test(scanDevice)
           ) {
             // We found all needed devices.
             promiseResolved = true;
@@ -931,6 +933,12 @@ export class CoffeeBluetoothDevicesService {
       return {
         id: deviceTemperature.id,
         type: TemperatureType.INKBIRD_TNT11B,
+      };
+    } else if (ETIBlueThermOneTemperature.test(deviceTemperature)) {
+      this.logger.log('BleManager - We found an ETI Ltd BlueTherm One device ');
+      return {
+        id: deviceTemperature.id,
+        type: TemperatureType.ETI_BLUETHERM_ONE,
       };
     }
 

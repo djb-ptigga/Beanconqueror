@@ -16,6 +16,7 @@ import { DiyPythonCoffeeScale } from './diyPythonCoffeeScale';
 import { DiyRustCoffeeScale } from './diyRustCoffeeScale';
 import { EmberThermometer } from './emberThermometer';
 import { EspressiScale } from './espressiScale';
+import { ETIBlueThermOneTemperature } from './etiBlueThermOneTemperature';
 import { ETITemperature } from './etiTemperature';
 import { EurekaPrecisaScale } from './eurekaPrecisaScale';
 import { FelicitaScale } from './felicitaScale';
@@ -166,6 +167,8 @@ export function makeTemperatureDevice(
       return new InkbirdIbbqThermometer(data);
     case TemperatureType.INKBIRD_TNT11B:
       return new InkbirdTnt11BThermometer(data);
+    case TemperatureType.ETI_BLUETHERM_ONE:
+      return new ETIBlueThermOneTemperature(data);
     default:
       return null;
   }
