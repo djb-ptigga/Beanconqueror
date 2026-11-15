@@ -639,6 +639,11 @@ export class BrewBrewingComponent implements OnInit, AfterViewInit {
     }
   }
 
+  public bluetoothTemperatureSetBrewTemperature() {
+    this.data.brew_temperature = this.getActualBluetoothTemperature();
+    this.checkChanges();
+  }
+
   public bluetoothScaleSetGrindWeight() {
     this.data.grind_weight = this.getActualBluetoothWeight();
     this.speakCurrentScaleWeight(this.data.grind_weight);
@@ -1496,6 +1501,17 @@ export class BrewBrewingComponent implements OnInit, AfterViewInit {
       this.changeDetectorRef.detectChanges();
       window.getComputedStyle(window.document.getElementsByTagName('body')[0]);
     }, 15);
+  }
+
+  private getActualBluetoothTemperature() {
+    try {
+      return this.uiHelper.toFixedIfNecessary(
+        this.bleManager.getTemperatureDevice().getTemperature(),
+        1,
+      );
+    } catch {
+      return 0;
+    }
   }
 
   private getActualBluetoothWeight() {

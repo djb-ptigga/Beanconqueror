@@ -527,6 +527,10 @@ export const beanconquerorIcons = [
     path: 'beanconqueror-sort-parameter.svg',
   },
   {
+    name: 'beanconqueror-temperature',
+    path: 'beanconqueror-temperature.svg',
+  },
+  {
     name: 'beanconqueror-third-wave-water-classic-light-roast-profile',
     path: 'beanconqueror-third-wave-water-classic-light-roast-profile.svg',
   },
